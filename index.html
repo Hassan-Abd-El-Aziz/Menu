@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Burger House - المنيو</title>
+    <!-- استيراد الخطوط -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- استيراد الأيقونات -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* إعدادات عامة */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Tajawal", sans-serif;
+        background-color: #0a0a0a; /* خلفية سوداء داكنة */
+        color: #ffffff;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      /* حاوية التطبيق الرئيسية */
+      .app-container {
+        background-color: #121212;
+        width: 100%;
+        max-width: 420px; /* عرض الهاتف */
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+        position: relative;
+        border: 1px solid #222;
+      }
+
+      /* رأس الصفحة (Header) */
+      .header {
+        padding: 20px 20px 40px 20px;
+        text-align: center;
+        position: relative;
+        background-image: url('hero.jpg');
+        background-size: cover;
+        background-position: center;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .header::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 1;
+      }
+
+      .header > * {
+        position: relative;
+        z-index: 2;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 20px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        background: rgba(245, 179, 66, 0.25);
+        padding: 10px 20px;
+        border-radius: 12px;
+        backdrop-filter: blur(4px);
+      }
+
+      .nav-links span {
+        color: #ebe8e8;
+        cursor: pointer;
+        transition: 0.3s;
+        padding-bottom: 5px;
+      }
+
+      .nav-links span.active,
+      .nav-links span:hover {
+        color: #f5b342;
+        border-bottom: 2px solid #f5b342;
+      }
+
+      .nav-icons {
+        display: flex;
+        gap: 15px;
+        color: #fff;
+        font-size: 1.1rem;
+      }
+
+      .nav-icons i {
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .nav-icons i:hover {
+        color: #f5b342;
+      }
+
+      .big-title {
+        font-size: 4.5rem;
+        font-weight: 900;
+        color: #ffffff;
+        line-height: 0.9;
+        margin-bottom: 10px;
+        letter-spacing: -2px;
+        text-transform: uppercase;
+      }
+
+      .big-title span {
+        color: #f5b342;
+      }
+
+      .sub-title {
+        color: #e9e8e8;
+        font-size: 0.9rem;
+        margin-bottom: 30px;
+      }
+
+      /* محتوى القائمة */
+      .menu-content {
+        padding: 20px;
+      }
+
+      /* الأقسام (تظهر وتختفي باستخدام JS) */
+      .menu-section {
+        display: none;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      .menu-section.active-section {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .section-header h2 {
+        color: #f5b342;
+        font-size: 1.2rem;
+      }
+
+      .section-header a {
+        color: #888;
+        font-size: 0.8rem;
+        text-decoration: none;
+      }
+
+      /* شبكة عرض الأصناف (Grid) */
+      .items-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* عمودين */
+        gap: 15px;
+      }
+
+      /* بطاقة الصنف */
+      .item-card {
+        background: #1a1a1a;
+        border-radius: 12px;
+        padding: 15px;
+        text-align: center;
+        border: 1px solid #222;
+        transition: all 0.3s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .item-card:hover {
+        transform: translateY(-5px);
+        border-color: #f5b342;
+        box-shadow: 0 5px 20px rgba(245, 179, 66, 0.1);
+      }
+
+      .item-image {
+        width: 100%;
+        height: 120px;
+        object-fit: contain;
+        margin-bottom: 10px;
+        /* تأثير لمعان خفيف */
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+      }
+
+      .item-name {
+        color: #fff;
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .item-price {
+        color: #f5b342;
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .item-price span {
+        font-size: 0.7rem;
+        color: #888;
+      }
+
+      .order-btn {
+        background-color: #f5b342;
+        color: #121212;
+        border: none;
+        border-radius: 25px;
+        padding: 8px 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 100%;
+        max-width: 120px;
+        text-transform: uppercase;
+      }
+
+      .order-btn:hover {
+        background-color: #d49a36;
+        transform: scale(1.05);
+      }
+
+      /* أزرار التنقل (الأسهم) - محاكاة للصورة */
+      .nav-arrows {
+        display: flex;
+        justify-content: space-between;
+        margin: 20px 0;
+      }
+
+      .nav-arrow {
+        background: #1a1a1a;
+        color: #f5b342;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: 1px solid #333;
+        transition: 0.3s;
+      }
+
+      .nav-arrow:hover {
+        background: #f5b342;
+        color: #121212;
+      }
+
+      /* تذييل الصفحة */
+      .footer {
+        padding: 20px;
+        display: flex;
+        justify-content: left;
+        align-items: flex-end;
+        border-top: 1px solid #222;
+        margin-top: 20px;
+      }
+
+      .footer-left {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .social-icons a {
+        color: #888;
+        font-size: 1.2rem;
+        transition: 0.3s;
+        text-decoration: none;
+      }
+
+      .social-icons a:hover {
+        color: #f5b342;
+        transform: scale(1.2);
+      }
+
+      .footer-right {
+        display: flex;
+        gap: 15px;
+        font-weight: 700;
+        color: #f5b342;
+        font-size: 0.8rem;
+      }
+
+      .footer-right span {
+        color: #888;
+      }
+
+      /* زر الحصول على الاتجاهات (أسفل يمين التطبيق) */
+      .directions-btn-container {
+        display: flex;
+        justify-content: flex-end;
+        padding: 0 20px 20px 20px;
+      }
+
+      .directions-btn {
+        background: #f5b342;
+        color: #121212;
+        border: none;
+        border-radius: 30px;
+        padding: 12px 25px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: 0.3s;
+      }
+
+      .directions-btn:hover {
+        background: #d49a36;
+        transform: translateX(-5px);
+      }
+
+      /* تحسين الشاشات الكبيرة */
+      @media (min-width: 768px) {
+        .app-container {
+          max-width: 900px;
+        }
+        .items-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      /* زر الاتصال الثابت في الأسفل */
+      .fixed-contact {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #1a1a1a;
+        border: 1px solid #333;
+        border-radius: 50px;
+        padding: 10px 20px;
+        z-index: 1000;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      }
+
+      .fixed-contact a {
+        color: #888;
+        font-size: 1.2rem;
+        transition: 0.3s;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #222;
+      }
+
+      .fixed-contact a:hover {
+        color: #f5b342;
+        background: #2a2a2a;
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- الرأس -->
+      <header class="header">
+          <div class="big-title">Burger <span>House</span></div>
+        <div class="sub-title">طعم لا يُقاوم من قلب مصر</div>
+        <div class="top-nav">
+          <div class="nav-links" >
+            <span class="active" onclick="openSection('home')">الرئيسية</span>
+            <span onclick="openSection('starters')">مقبلات</span>
+            <span onclick="openSection('grills')">مشويات</span>
+            <span onclick="openSection('desserts')">حلويات</span>
+            <span onclick="openSection('drinks')">مشروبات</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- المحتوى -->
+      <div class="menu-content">
+        <!-- 1. قسم الرئيسية (مثل الصورة) -->
+        <div id="home" class="menu-section active-section">
+          <div class="section-header">
+            <h2>أطباقنا المميزة</h2>
+            <a href="#">عرض الكل</a>
+          </div>
+          <div class="items-grid">
+            <div class="item-card">
+              <img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="برجر كلاسيك"
+                class="item-image"
+              />
+              <div class="item-name">برجر كلاسيك</div>
+              <div class="item-price">12.99 <span>$</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('برجر كلاسيك')">
+                اطلب الآن
+              </button>
+            </div>
+            <div class="item-card">
+              <img
+                src="1 (2).jpg"
+                alt="برجر دجاج"
+                class="item-image"
+              />
+              <div class="item-name">برجر دجاج</div>
+              <div class="item-price">9.99 <span>$</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('برجر دجاج')">
+                اطلب الآن
+              </button>
+            </div>
+            <div class="item-card">
+              <img
+                src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="برجر توين"
+                class="item-image"
+              />
+              <div class="item-name">برجر توين</div>
+              <div class="item-price">20.99 <span>$</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('برجر توين')">
+                اطلب الآن
+              </button>
+            </div>
+            <div class="item-card">
+              <img
+                src="2.jpg"
+                alt="برجر تشيز"
+                class="item-image"
+              />
+              <div class="item-name">برجر تشيز</div>
+              <div class="item-price">15.99 <span>$</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('برجر تشيز')">
+                اطلب الآن
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. قسم المقبلات -->
+        <div id="starters" class="menu-section">
+          <div class="section-header">
+            <h2>المقبلات</h2>
+          </div>
+          <div class="items-grid">
+            <div class="item-card">
+              <img
+                src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="حمص"
+                class="item-image"
+              />
+              <div class="item-name">حمص بالطحينة</div>
+              <div class="item-price">25 <span>ر.س</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('حمص بالطحينة')">
+                اطلب الآن
+              </button>
+            </div>
+            <div class="item-card">
+              <img
+                src="3 (2).jpg"
+                alt="متبل"
+                class="item-image"
+              />
+              <div class="item-name">متبل باذنجان</div>
+              <div class="item-price">28 <span>ر.س</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('متبل باذنجان')">
+                اطلب الآن
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. قسم المشويات -->
+        <div id="grills" class="menu-section">
+          <div class="section-header">
+            <h2>المشويات</h2>
+          </div>
+          <div class="items-grid">
+            <div class="item-card">
+              <img
+                src="4.jpg"
+                alt="مندي"
+                class="item-image"
+              />
+              <div class="item-name">مندي لحم</div>
+              <div class="item-price">65 <span>ر.س</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('مندي لحم')">
+                اطلب الآن
+              </button>
+            </div>
+            <div class="item-card">
+              <img
+                src="50.jpg"
+                alt="كباب"
+                class="item-image"
+              />
+              <div class="item-name">كباب مشوي</div>
+              <div class="item-price">55 <span>ر.س</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('كباب مشوي')">
+                اطلب الآن
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. قسم الحلويات -->
+        <div id="desserts" class="menu-section">
+          <div class="section-header">
+            <h2>الحلويات</h2>
+          </div>
+          <div class="items-grid">
+            <div class="item-card">
+              <img
+                src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="كنافة"
+                class="item-image"
+              />
+              <div class="item-name">كنافة بالقشطة</div>
+              <div class="item-price">40 <span>ر.س</span></div>
+              <button
+                class="order-btn"
+                onclick="orderWhatsApp('كنافة بالقشطة')"
+              >
+                اطلب الآن
+              </button>
+            </div>
+            <div class="item-card">
+              <img
+                src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="بسبوسة"
+                class="item-image"
+              />
+              <div class="item-name">بسبوسة بالتمر</div>
+              <div class="item-price">35 <span>ر.س</span></div>
+              <button
+                class="order-btn"
+                onclick="orderWhatsApp('بسبوسة بالتمر')"
+              >
+                اطلب الآن
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. قسم المشروبات -->
+        <div id="drinks" class="menu-section">
+          <div class="section-header">
+            <h2>المشروبات</h2>
+          </div>
+          <div class="items-grid">
+            <div class="item-card">
+              <img
+                src="7.jpg"
+                alt="عصير"
+                class="item-image"
+              />
+              <div class="item-name">عصير رمان</div>
+              <div class="item-price">20 <span>ر.س</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('عصير رمان')">
+                اطلب الآن
+              </button>
+            </div>
+            <div class="item-card">
+              <img
+                src="9.jpg"
+                alt="عصير برتقال"
+                class="item-image"
+              />
+              <div class="item-name">عصير برتقال</div>
+              <div class="item-price">18 <span>ر.س</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('عصير برتقال')">
+                اطلب الآن
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- زر الاتجاهات (أسفل يمين الموقع) -->
+      <div class="directions-btn-container">
+        <button
+          class="directions-btn"
+          onclick="window.open('https://www.google.com/maps', '_blank')"
+        >
+          <i class="fas fa-map-marker-alt"></i> احصل على الاتجاهات
+        </button>
+      </div>
+
+      <!-- تذييل الصفحة -->
+      <footer class="footer">
+        <div class="footer-left">
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- جافا سكريبت للتفاعل -->
+    <script>
+      // دالة تبديل التبويبات (الأقسام) بناءً على الـ ID
+      function openSection(sectionId) {
+        // 1. إزالة الفئة النشطة من جميع التبويبات
+        const tabs = document.querySelectorAll(".nav-links span");
+        tabs.forEach((tab) => tab.classList.remove("active"));
+
+        // 2. إضافة الفئة النشطة للتبويبة التي تم الضغط عليها (تحديداً بواسطة النص)
+        const activeTab = Array.from(tabs).find((tab) => {
+          if (sectionId === "home") return tab.textContent.includes("الرئيسية");
+          if (sectionId === "starters")
+            return tab.textContent.includes("مقبلات");
+          if (sectionId === "grills") return tab.textContent.includes("مشويات");
+          if (sectionId === "desserts")
+            return tab.textContent.includes("حلويات");
+          if (sectionId === "drinks")
+            return tab.textContent.includes("مشروبات");
+        });
+        if (activeTab) activeTab.classList.add("active");
+
+        // 3. إخفاء جميع الأقسام
+        const sections = document.querySelectorAll(".menu-section");
+        sections.forEach((section) =>
+          section.classList.remove("active-section"),
+        );
+
+        // 4. إظهار القسم المطلوب
+        document.getElementById(sectionId).classList.add("active-section");
+      }
+
+      // دالة الطلب عبر واتساب (مع الرسالة المخصصة)
+      function orderWhatsApp(itemName) {
+        // قم بتغيير هذا الرقم إلى رقم واتساب المطعم الخاص بك (بدون صفر)
+        const phoneNumber = "966550000000";
+
+        // رسالة الترحيب كما طلبت سابقاً
+        const message = `مساء الخير اريد الحصول على ${itemName}`;
+
+        // ترميز الرسالة للرابط
+        const encodedMessage = encodeURIComponent(message);
+
+        // فتح واتساب
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+        window.open(whatsappUrl, "_blank");
+      }
+    </script>
+
+    <!-- زر الاتصال الثابت في الأسفل -->
+    <div class="fixed-contact">
+      <a href="tel:+966550000000"><i class="fas fa-phone"></i></a>
+      <a href="https://wa.me/966550000000" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+  </body>
+</html>
