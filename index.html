@@ -421,7 +421,7 @@
         <div id="home" class="menu-section active-section">
           <div class="section-header">
             <h2>أطباقنا المميزة</h2>
-            <a href="#">عرض الكل</a>
+            <a href="#" onclick="showAllProducts(); return false;">عرض الكل</a>
           </div>
           <div class="items-grid">
             <div class="item-card">
@@ -438,7 +438,7 @@
             </div>
             <div class="item-card">
               <img
-                src="1 (2).jpg"
+                src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
                 alt="برجر دجاج"
                 class="item-image"
               />
@@ -462,13 +462,37 @@
             </div>
             <div class="item-card">
               <img
-                src="2.jpg"
+                src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
                 alt="برجر تشيز"
                 class="item-image"
               />
               <div class="item-name">برجر تشيز</div>
               <div class="item-price">15.99 <span>$</span></div>
               <button class="order-btn" onclick="orderWhatsApp('برجر تشيز')">
+                اطلب الآن
+              </button>
+            </div>
+            <div class="item-card">
+              <img
+                src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="برجر لحم"
+                class="item-image"
+              />
+              <div class="item-name">برجر لحم</div>
+              <div class="item-price">14.99 <span>$</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('برجر لحم')">
+                اطلب الآن
+              </button>
+            </div>
+            <div class="item-card">
+              <img
+                src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="برجر م特وين"
+                class="item-image"
+              />
+              <div class="item-name">برجر مزدوج</div>
+              <div class="item-price">18.99 <span>$</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('برجر مزدوج')">
                 اطلب الآن
               </button>
             </div>
@@ -495,13 +519,25 @@
             </div>
             <div class="item-card">
               <img
-                src="3 (2).jpg"
+                src="https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
                 alt="متبل"
                 class="item-image"
               />
               <div class="item-name">متبل باذنجان</div>
               <div class="item-price">28 <span>ر.س</span></div>
               <button class="order-btn" onclick="orderWhatsApp('متبل باذنجان')">
+                اطلب الآن
+              </button>
+            </div>
+            <div class="item-card">
+              <img
+                src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="فلافل"
+                class="item-image"
+              />
+              <div class="item-name">فلافل</div>
+              <div class="item-price">22 <span>ر.س</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('فلافل')">
                 اطلب الآن
               </button>
             </div>
@@ -516,7 +552,7 @@
           <div class="items-grid">
             <div class="item-card">
               <img
-                src="4.jpg"
+                src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
                 alt="مندي"
                 class="item-image"
               />
@@ -528,13 +564,25 @@
             </div>
             <div class="item-card">
               <img
-                src="50.jpg"
+                src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
                 alt="كباب"
                 class="item-image"
               />
               <div class="item-name">كباب مشوي</div>
               <div class="item-price">55 <span>ر.س</span></div>
               <button class="order-btn" onclick="orderWhatsApp('كباب مشوي')">
+                اطلب الآن
+              </button>
+            </div>
+            <div class="item-card">
+              <img
+                src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="شيش طاووق"
+                class="item-image"
+              />
+              <div class="item-name">شيش طاووق</div>
+              <div class="item-price">48 <span>ر.س</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('شيش طاووق')">
                 اطلب الآن
               </button>
             </div>
@@ -577,6 +625,18 @@
                 اطلب الآن
               </button>
             </div>
+            <div class="item-card">
+              <img
+                src="https://images.unsplash.com/photo-1551024601-bec78aea704b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="لقيمات"
+                class="item-image"
+              />
+              <div class="item-name">لقيمات</div>
+              <div class="item-price">30 <span>ر.س</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('لقيمات')">
+                اطلب الآن
+              </button>
+            </div>
           </div>
         </div>
 
@@ -588,7 +648,7 @@
           <div class="items-grid">
             <div class="item-card">
               <img
-                src="7.jpg"
+                src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
                 alt="عصير"
                 class="item-image"
               />
@@ -600,13 +660,25 @@
             </div>
             <div class="item-card">
               <img
-                src="9.jpg"
+                src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
                 alt="عصير برتقال"
                 class="item-image"
               />
               <div class="item-name">عصير برتقال</div>
               <div class="item-price">18 <span>ر.س</span></div>
               <button class="order-btn" onclick="orderWhatsApp('عصير برتقال')">
+                اطلب الآن
+              </button>
+            </div>
+            <div class="item-card">
+              <img
+                src="https://images.unsplash.com/photo-1544145945-f90425340c7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                alt="ليمون نعناع"
+                class="item-image"
+              />
+              <div class="item-name">ليمون نعناع</div>
+              <div class="item-price">16 <span>ر.س</span></div>
+              <button class="order-btn" onclick="orderWhatsApp('ليمون نعناع')">
                 اطلب الآن
               </button>
             </div>
@@ -667,7 +739,15 @@
         document.getElementById(sectionId).classList.add("active-section");
       }
 
-      // دالة الطلب عبر واتساب (مع الرسالة المخصصة)
+      // دالة عرض جميع المنتجات
+      function showAllProducts() {
+        const tabs = document.querySelectorAll(".nav-links span");
+        tabs.forEach((tab) => tab.classList.remove("active"));
+        const sections = document.querySelectorAll(".menu-section");
+        sections.forEach((section) =>
+          section.classList.add("active-section"),
+        );
+      }
       function orderWhatsApp(itemName) {
         // قم بتغيير هذا الرقم إلى رقم واتساب المطعم الخاص بك (بدون صفر)
         const phoneNumber = "966550000000";
